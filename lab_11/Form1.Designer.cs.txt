@@ -1,0 +1,97 @@
+﻿namespace EventPlayground
+{
+    partial class Form1
+    {
+        /// <summary>
+        ///  Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        ///  Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        ///  Required method for Designer support - do not modify
+        ///  the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            cmbColors = new ComboBox();
+            btnChangeColor = new Button();
+            btnChangeText = new Button();
+            lblMessage = new Label();
+            SuspendLayout();
+            // 
+            // cmbColors
+            // 
+            cmbColors.FormattingEnabled = true;
+            cmbColors.Items.AddRange(new object[] { "Red", "Green", "Blue", "Yellow", "Pink", "Orange" });
+            cmbColors.Location = new Point(96, 70);
+            cmbColors.Name = "cmbColors";
+            cmbColors.Size = new Size(442, 33);
+            cmbColors.TabIndex = 0;
+            // 
+            // btnChangeColor
+            // 
+            btnChangeColor.Location = new Point(96, 128);
+            btnChangeColor.Name = "btnChangeColor";
+            btnChangeColor.Size = new Size(201, 34);
+            btnChangeColor.TabIndex = 1;
+            btnChangeColor.Text = "Change Color";
+            btnChangeColor.UseVisualStyleBackColor = true;
+            btnChangeColor.Click += btnChangeColor_Click;
+            // 
+            // btnChangeText
+            // 
+            btnChangeText.Location = new Point(337, 128);
+            btnChangeText.Name = "btnChangeText";
+            btnChangeText.Size = new Size(201, 34);
+            btnChangeText.TabIndex = 2;
+            btnChangeText.Text = "Change Text";
+            btnChangeText.UseVisualStyleBackColor = true;
+            btnChangeText.Click += btnChangeText_Click;
+            // 
+            // lblMessage
+            // 
+            lblMessage.AutoSize = true;
+            lblMessage.Location = new Point(213, 9);
+            lblMessage.Name = "lblMessage";
+            lblMessage.Size = new Size(196, 25);
+            lblMessage.TabIndex = 3;
+            lblMessage.Text = "Welcome to Events Lab";
+            // 
+            // Form1
+            // 
+            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(800, 450);
+            Controls.Add(lblMessage);
+            Controls.Add(btnChangeText);
+            Controls.Add(btnChangeColor);
+            Controls.Add(cmbColors);
+            Name = "Form1";
+            Text = "Form1";
+            ResumeLayout(false);
+            PerformLayout();
+        }
+
+        #endregion
+
+        private ComboBox cmbColors;
+        private Button btnChangeColor;
+        private Button btnChangeText;
+        private Label lblMessage;
+    }
+}

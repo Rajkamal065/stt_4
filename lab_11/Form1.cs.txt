@@ -1,0 +1,79 @@
+using System;
+using System.Drawing;
+using System.Windows.Forms;
+
+namespace EventPlayground
+{
+    
+    public partial class Form1 : Form
+    {
+        // Declared the Events
+        public event ColorChangeHandler ColorChangedEvent;
+        public event TextChangeHandler TextChangedEvent;
+
+        public Form1()
+        {
+            InitializeComponent();
+
+            
+            // Change label color
+            this.ColorChangedEvent += UpdateLabelColor;
+            // Show notification (Multicast)
+            this.ColorChangedEvent += ShowNotification;
+            // Change text
+            this.TextChangedEvent += UpdateLabelText;
+        }
+
+        //  BUTTON TRIGGERS 
+        private void btnChangeColor_Click(object sender, EventArgs e)
+        {
+            if (cmbColors.SelectedItem == null)
+            {
+                MessageBox.Show("Please select a color first!");
+                return;
+            }
+
+            string selectedColor = cmbColors.SelectedItem.ToString();
+
+            // Fire the event!
+            ColorChangedEvent?.Invoke(this, new ColorEventArgs(selectedColor));
+        }
+
+        private void btnChangeText_Click(object sender, EventArgs e)
+        {
+            // Fire the event!
+            TextChangedEvent?.Invoke(this, EventArgs.Empty);
+        }
+
+        private void UpdateLabelColor(object sender, ColorEventArgs e)
+        {
+            lblMessage.ForeColor = Color.FromName(e.ColorName);
+        }
+
+        private void ShowNotification(object sender, ColorEventArgs e)
+        {
+            MessageBox.Show($"Event Received: Color changed to {e.ColorName}", "Multicast Event");
+        }
+
+        private void UpdateLabelText(object sender, EventArgs e)
+        {
+            lblMessage.Text = "Date/Time: " + DateTime.Now.ToString();
+        }
+    }
+
+    //  HELPER CLASSES & DELEGATES 
+
+    // Custom EventArgs
+    public class ColorEventArgs : EventArgs
+    {
+        public string ColorName { get; }
+        public ColorEventArgs(string colorName)
+        {
+            ColorName = colorName;
+        }
+    }
+
+    // Delegates
+    public delegate void ColorChangeHandler(object sender, ColorEventArgs e);
+    public delegate void TextChangeHandler(object sender, EventArgs e);
+}
